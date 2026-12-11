@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-024821-4B90-ChromaticGaloisCyclicOrderEight",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a finite connected simple graph $G$ such that the splitting field $L_G$ of its chromatic polynomial over $\\mathbb{Q}$ satisfies $\\operatorname{Gal}(L_G/\\mathbb{Q}) \\cong \\mathbb{Z}/8\\mathbb{Z}$?",
+          "title": "A chromatic polynomial with cyclic Galois group of order eight",
+          "value": "This case asks whether the cyclic group of order eight can arise from proper coloring counts. It is one of the two unresolved even-order cases through order eight identified in the paper's chromatic comparison."
+        },
+        "zh": {
+          "statement": "是否存在有限连通简单图 $G$，使其色多项式在 $\\mathbb{Q}$ 上的分裂域 $L_G$ 满足 $\\operatorname{Gal}(L_G/\\mathbb{Q}) \\cong \\mathbb{Z}/8\\mathbb{Z}$？",
+          "title": "伽罗瓦群为八阶循环群的色多项式",
+          "value": "此题考察正常着色计数所确定的多项式能否实现八阶循环群。它是原文所列阶数至多为八的偶数阶群中两个未决的色多项式实现情形之一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "José Luis Cosme-Álvarez",
+          "Adrián Zenteno"
+        ],
+        "locator": "The cyclic group of order eight in the first sentence of Question 5 in Section 6, page 17",
+        "path": "README.md",
+        "prior_credit": "José Luis Cosme-Álvarez and Adrián Zenteno posed this case of the chromatic inverse Galois problem in Question 5 and identified it as open in the accompanying table.",
+        "revision": "cee1eecc4dc89cd625e2678018fbc012b7fa3716",
+        "sha256": "0941b9333de54da7c8a7b679b0b2bed29bcacbcb12e69b6e2e63cfbc8cf4a11a"
+      },
+      "state": "preparing",
+      "target_digest": "608770d8695a75564761495817300b928d512be5f9f8a4fcde957cd4803b4c6b"
+    }
+  }
 }

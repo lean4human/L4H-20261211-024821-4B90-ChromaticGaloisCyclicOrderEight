@@ -24,6 +24,30 @@
           "value": "此题考察正常着色计数所确定的多项式能否实现八阶循环群。它是原文所列阶数至多为八的偶数阶群中两个未决的色多项式实现情形之一。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero colors are outside the characterization in Section 3. A singleton graph has chromatic polynomial equal to the variable and trivial Galois group. An empty graph also has trivial splitting-field group for its constant chromatic polynomial and cannot witness order eight.",
+        "correspondence": {
+          "conclusion": "There exists a graph with the stated properties whose full chromatic polynomial over the rationals has a cyclic Galois group of cardinality exactly eight.",
+          "correspondence": "Relabel a finite vertex set by a finite ordinal and reindex each positive color palette by a finite ordinal. A polynomial satisfying all evaluation equalities is the chromatic polynomial by uniqueness. A cyclic group of cardinality eight is isomorphic to the additive group of integers modulo eight.",
+          "definitions": "The introduction defines the group via the splitting field over the rationals. Section 3 defines the integer chromatic polynomial by the number of proper vertex colorings at each positive integer. The Lean evaluation equality and coefficient map encode these definitions.",
+          "hypotheses": "The graph is finite, simple and connected. For every positive natural number the candidate polynomial must count all proper vertex colorings using a color set of that size. No specific size of the graph or degree of a factor is required.",
+          "reviewer": "site-review-CSNuXCf7mhOSpNjP9lcI1pRbZbwWYY6tcoWprbb5f00",
+          "scope": "Table 1 marks this cyclic chromatic case open in version one. The chromatic quaternion case and the two domination cases are the other realizability questions in Question 5. The authors are José Luis Cosme-Álvarez and Adrián Zenteno.",
+          "source_statement": "Section 6, page 17, Question 5 first asks whether the cyclic group of order eight and the quaternion group occur for chromatic polynomials of connected graphs. The frozen proposition is the cyclic case of that sentence, which asks for an independent existential witness."
+        },
+        "dependencies": "The target imports Mathlib and uses its simple graphs, cardinalities, integral polynomials, rational coefficient embedding and polynomial Galois groups. Proposition 3.1 of the paper relates general and connected chromatic realizability and is contextual here.",
+        "domains": "Vertex sets are represented by Fin n for any natural number n. The coloring counts take values in the natural numbers and are compared with integer evaluations after coercion. The coefficient map has domain the integers and codomain the rationals.",
+        "evidence": {
+          "audit_sha256": "acc619cad22484e4bbe54500096dad5fc57f9e712f3c73164848f97b3a1038ba",
+          "owner_pull_request": 1,
+          "proposal_sha256": "072201219a8683371d81bfdf154913d656c03b24c94153e21476af9fcc4b3f1a"
+        },
+        "nonvacuity": "For any finite graph a palette at least as large as the number of vertices, with at least one color, admits an injective proper coloring. The evaluation equality therefore excludes the zero polynomial. The goal still requires an actual connected graph with the stated Galois group.",
+        "preparer": "site-publication-cee1eecc4dc89cd625e2678018fbc012b7fa3716",
+        "reviewer": "site-review-CSNuXCf7mhOSpNjP9lcI1pRbZbwWYY6tcoWprbb5f00",
+        "source_sha256": "0941b9333de54da7c8a7b679b0b2bed29bcacbcb12e69b6e2e63cfbc8cf4a11a",
+        "target_digest": "608770d8695a75564761495817300b928d512be5f9f8a4fcde957cd4803b4c6b"
+      },
       "source": {
         "authors": [
           "José Luis Cosme-Álvarez",
@@ -35,7 +59,7 @@
         "revision": "cee1eecc4dc89cd625e2678018fbc012b7fa3716",
         "sha256": "0941b9333de54da7c8a7b679b0b2bed29bcacbcb12e69b6e2e63cfbc8cf4a11a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "608770d8695a75564761495817300b928d512be5f9f8a4fcde957cd4803b4c6b"
     }
   }

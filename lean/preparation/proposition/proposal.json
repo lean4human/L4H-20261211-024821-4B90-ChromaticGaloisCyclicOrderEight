@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a finite connected simple graph $G$ such that the splitting field $L_G$ of its chromatic polynomial over $\\mathbb{Q}$ satisfies $\\operatorname{Gal}(L_G/\\mathbb{Q}) \\cong \\mathbb{Z}/8\\mathbb{Z}$?",
+      "id": "finite-connected-simple-graph",
+      "lean_fragment": "  ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (p : Polynomial ℤ),\n    G.Connected ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite simple graph $G=(V,E)$, its chromatic polynomial $P_G(x)\\in\\mathbb{Z}[x]$ is characterized by the following property. For every positive integer $q$, the value $P_G(q)$ counts the maps $\\chi\\colon V\\to\\{1,\\dots,q\\}$ satisfying $\\chi(u)\\ne\\chi(v)$ whenever $\\{u,v\\}\\in E$.",
+      "id": "chromatic-polynomial-count",
+      "lean_fragment": "      (∀ q : ℕ, 0 < q →\n        Polynomial.eval (Int.ofNat q) p =\n          Int.ofNat (Nat.card {coloring : Fin n → Fin q //\n            ∀ u v : Fin n, G.Adj u v → coloring u ≠ coloring v})) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The field $L_G$ is the splitting field of the full polynomial $P_G(x)$ viewed in $\\mathbb{Q}[x]$.",
+      "id": "full-rational-splitting-field",
+      "lean_fragment": "      IsCyclic (Polynomial.Gal (p.map (algebraMap ℤ ℚ))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a finite connected simple graph $G$ such that the splitting field $L_G$ of its chromatic polynomial over $\\mathbb{Q}$ satisfies $\\operatorname{Gal}(L_G/\\mathbb{Q}) \\cong \\mathbb{Z}/8\\mathbb{Z}$?",
+      "id": "cyclic-galois-group-of-order-eight",
+      "lean_fragment": "      IsCyclic (Polynomial.Gal (p.map (algebraMap ℤ ℚ))) ∧\n      Nat.card (Polynomial.Gal (p.map (algebraMap ℤ ℚ))) = 8",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cee1eecc4dc89cd625e2678018fbc012b7fa3716",
+  "reading": {
+    "en": {
+      "contribution": "The formal proposition asks for a finite connected simple graph whose entire chromatic polynomial has splitting-field Galois group cyclic of order eight over the rationals. The polynomial is specified by the proper coloring count at every positive integer.",
+      "credit": "José Luis Cosme-Álvarez and Adrián Zenteno asked this case in the first sentence of Question Five in Section Six, page seventeen, of their preprint On the inverse Galois problem for domination polynomials. The comparison table in that version lists the case as open.",
+      "motivation": "The chromatic inverse Galois problem asks which finite groups can arise from graph coloring. The paper identifies the cyclic group of order eight as one of the unresolved even-order cases through order eight.",
+      "statement": "Does there exist a finite connected simple graph $G$ such that the splitting field $L_G$ of its chromatic polynomial over $\\mathbb{Q}$ satisfies $\\operatorname{Gal}(L_G/\\mathbb{Q}) \\cong \\mathbb{Z}/8\\mathbb{Z}$?",
+      "title": "A chromatic polynomial with cyclic Galois group of order eight"
+    },
+    "zh": {
+      "contribution": "形式化命题询问是否存在有限连通简单图，使其整个色多项式在有理数上的分裂域伽罗瓦群为八阶循环群。该多项式在每个正整数处的取值等于相应的正常着色数。",
+      "credit": "José Luis Cosme-Álvarez 与 Adrián Zenteno 在预印本《支配多项式的逆伽罗瓦问题》第六节第十七页问题五的第一句提出了这个情形。该版本的比较表将其列为开放问题。",
+      "motivation": "色多项式的逆伽罗瓦问题研究哪些有限群能从图的正常着色产生。在阶数不超过八的偶数阶群中，论文把八阶循环群列为仍未解决的情形之一。",
+      "statement": "是否存在有限连通简单图 $G$，使其色多项式在 $\\mathbb{Q}$ 上的分裂域 $L_G$ 满足 $\\operatorname{Gal}(L_G/\\mathbb{Q}) \\cong \\mathbb{Z}/8\\mathbb{Z}$？",
+      "title": "伽罗瓦群为八阶循环群的色多项式"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-024821-4B90-ChromaticGaloisCyclicOrderEight",
+  "review_scope": {
+    "boundary_cases": "Zero colors are outside the characterization in Section 3. A singleton graph has chromatic polynomial equal to the variable and trivial Galois group. An empty graph also has trivial splitting-field group for its constant chromatic polynomial and cannot witness order eight.",
+    "correspondence": {
+      "conclusion": "There exists a graph with the stated properties whose full chromatic polynomial over the rationals has a cyclic Galois group of cardinality exactly eight.",
+      "correspondence": "Relabel a finite vertex set by a finite ordinal and reindex each positive color palette by a finite ordinal. A polynomial satisfying all evaluation equalities is the chromatic polynomial by uniqueness. A cyclic group of cardinality eight is isomorphic to the additive group of integers modulo eight.",
+      "definitions": "The introduction defines the group via the splitting field over the rationals. Section 3 defines the integer chromatic polynomial by the number of proper vertex colorings at each positive integer. The Lean evaluation equality and coefficient map encode these definitions.",
+      "hypotheses": "The graph is finite, simple and connected. For every positive natural number the candidate polynomial must count all proper vertex colorings using a color set of that size. No specific size of the graph or degree of a factor is required.",
+      "reviewer": "site-review-CSNuXCf7mhOSpNjP9lcI1pRbZbwWYY6tcoWprbb5f00",
+      "scope": "Table 1 marks this cyclic chromatic case open in version one. The chromatic quaternion case and the two domination cases are the other realizability questions in Question 5. The authors are José Luis Cosme-Álvarez and Adrián Zenteno.",
+      "source_statement": "Section 6, page 17, Question 5 first asks whether the cyclic group of order eight and the quaternion group occur for chromatic polynomials of connected graphs. The frozen proposition is the cyclic case of that sentence, which asks for an independent existential witness."
+    },
+    "dependencies": "The target imports Mathlib and uses its simple graphs, cardinalities, integral polynomials, rational coefficient embedding and polynomial Galois groups. Proposition 3.1 of the paper relates general and connected chromatic realizability and is contextual here.",
+    "domains": "Vertex sets are represented by Fin n for any natural number n. The coloring counts take values in the natural numbers and are compared with integer evaluations after coercion. The coefficient map has domain the integers and codomain the rationals.",
+    "nonvacuity": "For any finite graph a palette at least as large as the number of vertices, with at least one color, admits an injective proper coloring. The evaluation equality therefore excludes the zero polynomial. The goal still requires an actual connected graph with the stated Galois group.",
+    "preparer": "site-publication-cee1eecc4dc89cd625e2678018fbc012b7fa3716",
+    "reviewer": "site-review-CSNuXCf7mhOSpNjP9lcI1pRbZbwWYY6tcoWprbb5f00",
+    "source_sha256": "0941b9333de54da7c8a7b679b0b2bed29bcacbcb12e69b6e2e63cfbc8cf4a11a",
+    "target_digest": "608770d8695a75564761495817300b928d512be5f9f8a4fcde957cd4803b4c6b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "José Luis Cosme-Álvarez",
+      "Adrián Zenteno"
+    ],
+    "locator": "The cyclic group of order eight in the first sentence of Question 5 in Section 6, page 17",
+    "path": "README.md",
+    "prior_credit": "José Luis Cosme-Álvarez and Adrián Zenteno posed this case of the chromatic inverse Galois problem in Question 5 and identified it as open in the accompanying table.",
+    "revision": "cee1eecc4dc89cd625e2678018fbc012b7fa3716",
+    "sha256": "0941b9333de54da7c8a7b679b0b2bed29bcacbcb12e69b6e2e63cfbc8cf4a11a"
+  },
+  "source_digest": "0941b9333de54da7c8a7b679b0b2bed29bcacbcb12e69b6e2e63cfbc8cf4a11a",
+  "sources": {
+    "README.md": {
+      "sha256": "0941b9333de54da7c8a7b679b0b2bed29bcacbcb12e69b6e2e63cfbc8cf4a11a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (p : Polynomial ℤ),\n    G.Connected ∧\n      (∀ q : ℕ, 0 < q →\n        Polynomial.eval (Int.ofNat q) p =\n          Int.ofNat (Nat.card {coloring : Fin n → Fin q //\n            ∀ u v : Fin n, G.Adj u v → coloring u ≠ coloring v})) ∧\n      IsCyclic (Polynomial.Gal (p.map (algebraMap ℤ ℚ))) ∧\n      Nat.card (Polynomial.Gal (p.map (algebraMap ℤ ℚ))) = 8\n",
+    "state": "preparing",
+    "target_digest": "608770d8695a75564761495817300b928d512be5f9f8a4fcde957cd4803b4c6b"
+  },
+  "target_id": "proposition"
+}
